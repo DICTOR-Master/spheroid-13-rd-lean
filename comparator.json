@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Spheroid13RD.S13_cube",
+    "Spheroid13RD.index13_count",
+    "Spheroid13RD.good13_count",
+    "Spheroid13RD.block13_tiles",
+    "Spheroid13RD.good13_count_cube",
+    "Spheroid13RD.singer",
+    "Spheroid13RD.paper_basis_cube",
+    "Spheroid13RD.paper_gram",
+    "Spheroid13RD.paper_covolume",
+    "Spheroid13RD.L13_good",
+    "Spheroid13RD.good_iff",
+    "Spheroid13RD.rot_transitive",
+    "Spheroid13RD.stab",
+    "Spheroid13RD.basis_span",
+    "Spheroid13RD.shortest'",
+    "Spheroid13RD.short10'",
+    "Spheroid13RD.short12'",
+    "Spheroid13RD.short14'",
+    "Spheroid13RD.mem_blk_iff",
+    "Spheroid13RD.RV_short",
+    "Spheroid13RD.RV_lengths",
+    "Spheroid13RD.vor_eq",
+    "Spheroid13RD.facets_eq",
+    "Spheroid13RD.facets_card"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,21 @@
+# Claims of the paper and of the Challenge header, and the theorems that prove them
+
+Format: claim :: kind :: checked theorems :: why the statements establish the claim and not only instances of it.
+
+- Abstract, §1: of the 183 sublattices of index 13 in the FCC lattice exactly 8 have the thirteen lattice points of the block as a complete set of representatives :: count :: Spheroid13RD.index13_count, Spheroid13RD.good13_count, Spheroid13RD.good13_count_cube :: counts over all subgroups of `ℤ³` of index 13 (sets of `AddSubgroup`s, not a list of examples): 183 in all, 8 with the thirteen points pairwise distinct modulo the subgroup; the same 8 in cube coordinates among the subgroups of the FCC lattice
+- Abstract, §1: the block of thirteen fills space by translation alone :: structure :: Spheroid13RD.block13_tiles, Spheroid13RD.S13_cube :: for every subgroup of index 13 with the thirteen points distinct, every lattice point is a block point plus a subgroup vector in exactly one way (the lattice tiling); S13_cube shows the block is the centre and its twelve neighbours `(±1, ±1, 0)` and permutations
+- Abstract, §1: the 8 are turns of one arrangement, with no left- and right-handed forms :: structure :: Spheroid13RD.good_iff, Spheroid13RD.rot_transitive, Spheroid13RD.L13_good :: good_iff characterises all 8 as exactly the images of L13 under the 24 turns (determinant 1), so every one of them is a turn of L13 and no mirror image is needed; rot_transitive carries any of the 8 to any other
+- §1: the cube symmetries that keep the lattice have order 6, three turns about the three-fold axis and the inversion :: structure :: Spheroid13RD.stab :: for each of the 48 symmetries of the cube, it keeps L13 if and only if it is one of the six listed in stab6
+- §1: basis (−3, 0, 1), (0, −1, 3), (1, −3, 0), Gram matrix [[10, 3, −3], [3, 10, 3], [−3, 3, 10]], covolume 26 :: computation :: Spheroid13RD.paper_basis_cube, Spheroid13RD.basis_span, Spheroid13RD.paper_gram, Spheroid13RD.paper_covolume :: the three vectors (in lattice coordinates u1, u2, u3, mapped to the stated cube vectors) generate exactly L13; their dot products and determinant are the stated numbers
+- §1: shortest vectors 6 of length √10, then 2 of √12 along a three-fold axis and 6 of √14 :: count :: Spheroid13RD.shortest', Spheroid13RD.short10', Spheroid13RD.short12', Spheroid13RD.short14' :: no nonzero vector of L13 is shorter than √10; the sets of vectors of squared length 10, 12, 14 have 6, 2, 6 elements, and the two of length √12 are `±(2, 2, 2)`
+- §1: the lattice is {x : x₁ + 3x₂ + 9x₃ ≡ 0 (mod 13)}, and 0, 1, 3, 9 is Singer's perfect difference set modulo 13 :: structure :: Spheroid13RD.singer, Spheroid13RD.mem_blk_iff, Spheroid13RD.L13_good :: L13 is defined by the congruence and is one of the 8; mem_blk_iff gives it in cube coordinates; singer: every nonzero residue is a difference of two of 0, 1, 3, 9 in exactly one way
+- Abstract, §2: the block lattice's Voronoi cell has 14 faces :: structure :: Spheroid13RD.vor_eq, Spheroid13RD.facets_eq, Spheroid13RD.facets_card :: vor_eq: the Voronoi cell (the points at least as near to 0 as to every lattice point, a condition on all lattice points) equals the solid of the 14 planes 2 x · v ≤ |v|²; facets_eq: the facet vectors (lattice vectors whose bisector plane carries a point of the cell strictly inside all other bisector planes) are exactly those 14; facets_card: there are 14
+- §5: each block meets 14 others, the same neighbours as the lattice's 14-faced Voronoi cell (6 at √10, 2 at √12, 6 at √14) :: structure :: Spheroid13RD.facets_eq, Spheroid13RD.RV_short, Spheroid13RD.RV_lengths :: the Voronoi cell's neighbours are exactly the 14 vectors RV, which are the 6 + 2 + 6 shortest lattice vectors; the reshaped blocks' face contacts are not stated
+
+## Not formalised
+
+The reshaped block of §§2–7: the corner displacements by class modulo the lattice, the outer surface, roundness,
+centre size, volumes, thicknesses, piece shapes and dihedral angles, the nets and the free-centre variant, all found by
+numerical optimisation in the paper. The Voronoi cell's surface 46.7464 and roundness 0.748. How the reshaped blocks
+meet (§5) beyond the Voronoi neighbours. The coding-theory and projective-plane background beyond the difference set,
+and the parallelohedron remark of §4.

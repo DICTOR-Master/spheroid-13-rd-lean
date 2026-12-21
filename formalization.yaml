@@ -1,0 +1,251 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "DICTO Spheroid-13 RD: the block of thirteen fills space by translation, and its lattice's Voronoi cell has 14 faces"
+  description: >-
+    DICTO's paper "DICTO Spheroid-13 RD" (paper #25) takes a rhombic
+    dodecahedron with its twelve face neighbours, thirteen cells of the
+    face-centred cubic honeycomb, and shows that this block fills space by
+    translation alone, then reshapes it. This entry proves in Lean the
+    exact lattice results of Sections 1 and 2: of the 183 sublattices of
+    index 13 of the FCC lattice exactly 8 have the thirteen block points as
+    distinct residues, and for each of them the block tiles by
+    translations; the 8 are exactly the images of the paper's lattice
+    L13 = {x : x1 + 3x2 + 9x3 = 0 mod 13} under the 24 turns of the cube;
+    the cube symmetries keeping L13 are six (point group of order 6);
+    {0, 1, 3, 9} is a perfect difference set mod 13; the paper's basis
+    spans L13 with Gram matrix [[10, 3, -3], [3, 10, 3], [-3, 3, 10]] and
+    covolume 26; its shortest vectors are 6 of squared length 10, 2 of 12
+    and 6 of 14; and the Voronoi cell of the block lattice is the solid of
+    the 14 planes of these vectors, whose facet vectors are exactly these
+    14, so the cell has exactly 14 faces. Finite parts are decided by the
+    kernel on integer data (Hermite normal forms, residues, exact Farkas
+    certificates); the Voronoi cell is a set of points of real space.
+  authors:
+    - name: "DICTO"
+      orcid: "0009-0001-2620-2036"
+      github: "DICTOR-Master"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "DICTO"
+      orcid: "0009-0001-2620-2036"
+      github: "DICTOR-Master"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C22", "11H06", "03B35"]
+
+sources:
+  - title: "DICTO Spheroid-13 RD: a true rhombic dodecahedron wrapped by twelve keyed pieces, a nearly round block of thirteen that fills space by translation alone"
+    authors:
+      - name: "DICTO"
+        orcid: "0009-0001-2620-2036"
+        github: "DICTOR-Master"
+    id: "doi:10.5281/zenodo.23483477"
+    type: "paper"
+    location: "Zenodo, paper #25, version 3 (20 October 2026; concept DOI 10.5281/zenodo.23332821); Abstract, Section 1, Section 2, Section 5"
+    relationship: "formalizes"
+    note: >-
+      Section 1: index13_count, good13_count, block13_tiles,
+      good13_count_cube, S13_cube (the block fills space by translation;
+      183 and 8); good_iff, rot_transitive, L13_good (the 8 are turns of
+      one arrangement, L13 among them); stab (point group of order 6);
+      paper_basis_cube, basis_span, paper_gram, paper_covolume (basis, Gram
+      matrix, covolume 26); shortest', short10', short12', short14' (6 + 2 +
+      6 shortest vectors); mem_blk_iff (Kovacevic's form) and singer (the
+      weights 0, 1, 3, 9). Section 2 and Section 5: vor_eq, facets_eq,
+      facets_card (the block lattice's Voronoi cell has 14 faces, its
+      neighbours the 6 + 2 + 6 shortest vectors). The question, the block's
+      rounded keyed quality, the true rhombic dodecahedron at the centre and
+      the name DICTO Spheroid-13 RD are DICTO's. Not formalised: the
+      reshaped block (found by numerical optimisation), its surfaces,
+      roundness, pieces, thicknesses and nets; the Voronoi cell's surface
+      and roundness.
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
+  - title: "Codes in the space of multisets: coding for permutation channels with impairments"
+    authors:
+      - "M. Kovačević"
+      - "V. Y. F. Tan"
+    id: "doi:10.1109/TIT.2017.2789292"
+    type: "paper"
+    location: "IEEE Trans. Inf. Theory 64 (2018) 5156-5169"
+    relationship: "background"
+    note: "Cited only. The radius-one perfect codes of the lattices A_n, of which the block tiling is the three-dimensional one."
+    author_endorsement: "n/a"
+  - title: "An isodiametric theorem and lattice diameter-perfect codes in A3"
+    authors:
+      - "M. Kovačević"
+    id: "https://arxiv.org/abs/2607.21037"
+    type: "paper"
+    location: "arXiv:2607.21037 (2026)"
+    relationship: "background"
+    note: "Cited only. Gives the three-dimensional tiling explicitly as x1 + 3x2 + 9x3 = 0 mod 13, the lattice L13 here."
+    author_endorsement: "n/a"
+  - title: "A theorem in finite projective geometry and some applications to number theory"
+    authors:
+      - "J. Singer"
+    id: "doi:10.1090/S0002-9947-1938-1501951-4"
+    type: "paper"
+    location: "Trans. Amer. Math. Soc. 43 (1938) 377-385"
+    relationship: "background"
+    note: "Cited only. Perfect difference sets; {0, 1, 3, 9} mod 13 (the theorem singer checks this instance)."
+    author_endorsement: "n/a"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalised (Challenge, 24 theorems): S13_cube (the block);
+    index13_count, good13_count, block13_tiles, good13_count_cube (183
+    sublattices, 8 good, the lattice tiling); good_iff, rot_transitive,
+    L13_good (one arrangement under the 24 turns, L13 among the 8); singer
+    (difference set); stab (point group of order 6); paper_basis_cube,
+    basis_span, paper_gram, paper_covolume (basis, Gram matrix, covolume);
+    shortest', short10', short12', short14' (shortest vectors); mem_blk_iff,
+    RV_short, RV_lengths, vor_eq, facets_eq, facets_card (the block
+    lattice's Voronoi cell: the solid of 14 planes, exactly 14 faces). Not
+    formalised: the reshaped block of Sections 2 to 7 (corner displacements,
+    outer surface, roundness, thicknesses, pieces, dihedral angles, nets,
+    the free-centre variant), found by numerical optimisation in the paper;
+    the Voronoi cell's surface 46.7464 and roundness 0.748; how the reshaped
+    blocks meet (Section 5) beyond the 14 Voronoi neighbours; the
+    coding-theory background.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus (Anthropic)"]
+      framework: "Claude Code (Opus)"
+      tool_setup: >-
+        A Claude Code agent wrote the definitions, the statements and the
+        proofs in DICTO's library (Hermite normal forms and the finite
+        searches; the exact Farkas certificates for the Voronoi cell from a
+        short exact-rational script), the generator of the Challenge from
+        the Lean sources (scripts/mk_challenge.py), and ran the Lake builds
+        and the comparator against Mathlib v4.35.0-rc2 on a Linux compute
+        machine.
+      cost:
+        wall_time: "lattice counts and shortest vectors 20 December 2026; L13 statements, the Voronoi cell and entry packaging 22 December 2026"
+        spend_usd: "subscription-based"
+        hardware: "local Linux machine"
+      prompting_notes: >-
+        DICTO wrote paper #25 with Claude and asked for its exact results in
+        Lean, then for a Palomar entry.
+  spend_usd: "subscription-based"
+  notes: >-
+    DICTO posed the formalization and directed the work; every definition,
+    statement and proof was written by the agent. The build was checked by a
+    full recompilation and #print axioms (only propext, Classical.choice and
+    Quot.sound, or a subset, for all 24 theorems), and 24 altered statements
+    were each rejected: 184 sublattices, 9 good ones (also by the finite
+    search), another sublattice taken as good, a point group of order 7,
+    every turn keeping L13, the good ones as images under the point group
+    only, {0, 1, 3, 8} as a difference set, a Gram entry 4, covolume 27,
+    shortest length 11, 7, 3 and 5 vectors of squared length 10, 12 and 14,
+    the congruence with weight 8, the coordinate bound 24/13 in place of
+    25/13, (1, 1, 1) as a lattice vector, each midpoint strictly inside its
+    own plane, the cell cut by 13 of the planes, 13 and 15 faces, a facet
+    vector (4, 0, 2), a length 16 among the 14, and the block with (2, 0, 0)
+    in place of (1, 1, 0). No independent human line-by-line audit of the
+    Lean code has been made.
+
+fidelity:
+  divergences: >-
+    (1) The FCC lattice is written in lattice coordinates as Z^3 (basis
+    (1,1,0), (1,0,1), (0,1,1), the map fccMap to cube coordinates), as in
+    the paper's Section 1 ("in lattice coordinates"); the basis, Gram
+    matrix, block and Voronoi cell are stated in cube coordinates. (2)
+    "Fills space by translation" is stated as: every lattice point is a
+    block point plus a sublattice vector in exactly one way (block13_tiles),
+    i.e. the lattice tiling of the FCC points, which carries the tiling of
+    space by the cells. (3) "The 8 are turns of one arrangement" is stated
+    as: the 8 are exactly the images of L13 under the 24 turns (good_iff).
+    (4) The Voronoi cell is the set of points at least as near to 0 as to
+    every lattice point; its faces are counted as facet vectors (a nonzero
+    lattice vector v with a point of the cell on the plane of v and strictly
+    inside the planes of all other nonzero lattice vectors), i.e. the
+    lattice vectors whose bisector planes carry a two-dimensional face.
+    (5) The paper's Section 5 says each reshaped block meets the same 14
+    neighbours as the Voronoi cell; only the Voronoi side of that sentence
+    is formalised.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Challenge is generated mechanically from the Lean sources
+    (scripts/mk_challenge.py), so every definition and statement is the
+    sources' own text (the namespaces Grp5, Grp5.Spheroid13b and
+    Grp5.Voronoi014 become Spheroid13RD); the Solution is the Challenge word
+    for word with each proof applying the library theorem. The integer data
+    and certificates were generated by exact code and are rechecked in full
+    in Lean. The comparator was run locally with Lean's kernel, NanoDa and
+    con-ron.
+
+alignment:
+  namespace: "Spheroid13RD"
+  statements:
+    - source: "#25, Abstract and Section 1 (of the 183 sublattices of index 13 exactly 8 have the thirteen points as a complete set of representatives)"
+      lean: "Spheroid13RD.good13_count"
+      module: "Challenge"
+      status: "proved"
+      note: "With index13_count (183) and good13_count_cube (the same count in cube coordinates)."
+    - source: "#25, Abstract and Section 1 (the block of thirteen fills space by translation alone)"
+      lean: "Spheroid13RD.block13_tiles"
+      module: "Challenge"
+      status: "proved"
+      note: "With S13_cube (the block is a centre and its twelve neighbours)."
+    - source: "#25, Abstract and Section 1 (the 8 are turns of one arrangement, no left- and right-handed forms)"
+      lean: "Spheroid13RD.good_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "With rot_transitive and L13_good."
+    - source: "#25, Section 1 (point group of order 6: three turns about the three-fold axis and the inversion)"
+      lean: "Spheroid13RD.stab"
+      module: "Challenge"
+      status: "proved"
+    - source: "#25, Section 1 (basis (-3, 0, 1), (0, -1, 3), (1, -3, 0), Gram matrix, covolume 26)"
+      lean: "Spheroid13RD.basis_span"
+      module: "Challenge"
+      status: "proved"
+      note: "With paper_basis_cube, paper_gram, paper_covolume."
+    - source: "#25, Section 1 (shortest vectors: 6 of length sqrt 10, 2 of sqrt 12 along a three-fold axis, 6 of sqrt 14)"
+      lean: "Spheroid13RD.short10'"
+      module: "Challenge"
+      status: "proved"
+      note: "With shortest', short12', short14'."
+    - source: "#25, Section 1 (the lattice is x1 + 3x2 + 9x3 = 0 mod 13; 0, 1, 3, 9 is Singer's perfect difference set)"
+      lean: "Spheroid13RD.singer"
+      module: "Challenge"
+      status: "proved"
+      note: "L13 is defined by the congruence; mem_blk_iff gives it in cube coordinates."
+    - source: "#25, Abstract and Section 2 (the block lattice's Voronoi cell has 14 faces)"
+      lean: "Spheroid13RD.facets_card"
+      module: "Challenge"
+      status: "proved"
+      note: "With vor_eq (the cell is the solid of the 14 planes) and facets_eq (the facet vectors are exactly the 14)."
+    - source: "#25, Section 5 (the same neighbours as the lattice's 14-faced Voronoi cell: 6 at sqrt 10, 2 at sqrt 12, 6 at sqrt 14)"
+      lean: "Spheroid13RD.facets_eq"
+      module: "Challenge"
+      status: "proved"
+      note: "With RV_short and RV_lengths. The reshaped blocks' contacts are not formalised."
+    - source: "#25, Sections 2-7 (the reshaped block: surfaces, roundness, pieces, nets; numerical)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+    - source: "#25, Section 2 (the Voronoi cell's surface 46.7464 and roundness 0.748)"
+      lean: "none"
+      module: "none"
+      status: "not formalized"
+
+acknowledgements: >-
+  Mathlib and the Lean FRO toolchain; the Palomar template. M. Kovačević,
+  V. Y. F. Tan and J. Singer for the known tiling and difference set the
+  paper cites.
