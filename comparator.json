@@ -25,7 +25,14 @@
     "Spheroid13RD.RV_lengths",
     "Spheroid13RD.vor_eq",
     "Spheroid13RD.facets_eq",
-    "Spheroid13RD.facets_card"
+    "Spheroid13RD.facets_card",
+    "Spheroid13RD.inner_faces",
+    "Spheroid13RD.outer_faces",
+    "Spheroid13RD.outer_by_length",
+    "Spheroid13RD.outer_blocks",
+    "Spheroid13RD.centres_apart",
+    "Spheroid13RD.rd_faces",
+    "Spheroid13RD.outer_connected"
   ],
   "definition_names": [],
   "permitted_axioms": [
