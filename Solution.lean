@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import Grp5.Voronoi014
+public import Grp5.Spheroid13c
 
 @[expose] public section
 
@@ -37,13 +38,26 @@ of the cell on the plane of `v` that lies strictly inside the planes of all othe
    `RV_lengths`: `RV` are those 6 + 2 + 6 shortest vectors in cube coordinates; `vor_eq`: **the Voronoi cell is the
    solid of their 14 planes**; `facets_eq`, `facets_card`: **its facet vectors are exactly these 14, so the block
    lattice's Voronoi cell has exactly 14 faces**.
+8. How the blocks meet (cells share a face when they differ by one of the twelve `nb`; the block is `B0 = 0 :: nb`; the
+   faces are those of the rhombic dodecahedra, which every reshaped piece keeps): `inner_faces`: 36 faces are shared
+   inside a block (72 ordered pairs `innerPairs`), the centre's 12 among them, so 24 among the twelve; `outer_faces`: the
+   other 84 (`outerPairs`) each lie against a cell of exactly one other block (`across`), never its centre, and belong to
+   outer pieces; `outer_by_length`: 54 of them against blocks at `√10` (`trans`), 12 at `√12`, 18 at `√14`;
+   `outer_blocks`: the blocks met are exactly the 14 translates `RV k`, the Voronoi cell's neighbours; `centres_apart`:
+   no two block centres share a face.
+9. `rd_faces`: in the rhombic dodecahedron `{x | x · d ≤ 1, d ∈ nb}` (corners `rdC`, doubled) two faces sharing two
+   corners (an edge) have normals at 60° (`d · e = 1`), so every dihedral angle of the centre is 120°.
+10. `outer_connected`: the outer cells of all blocks (`Outer`: cells that are not block centres) form one connected
+   network, each sharing a face with the next (`R`).
 
-Not stated here: the reshaped block (corner displacements, outer surface, roundness, thicknesses, piece shapes, nets),
-which the paper finds by numerical optimisation; the Voronoi cell's surface and roundness; the coding-theory and
-projective-plane background beyond the difference set.
+Not stated here: the reshaped block (corner displacements, outer surface, roundness, thicknesses, piece shapes and their
+dihedral ranges, nets, the free-centre variant), which the paper finds by numerical optimisation; the Voronoi cell's
+surface and roundness (Mathlib has no surface area of polyhedra); the claim that the Voronoi cell is the roundest tile
+with these translations (no proof is known); the coding-theory and projective-plane background beyond the difference
+set.
 
 **Sources.** DICTO, *DICTO Spheroid-13 RD* (paper #25), Zenodo, version 3, doi:10.5281/zenodo.23483477 (concept
-doi:10.5281/zenodo.23332821): Abstract, Sections 1 and 2. The question, the block's rounded quality and the name DICTO
+doi:10.5281/zenodo.23332821): Abstract, Sections 1 to 5. The question, the block's rounded quality and the name DICTO
 Spheroid-13 RD are DICTO's; the block tiling is known as the radius-one perfect code of the lattice A₃ (Kovačević and
 Tan 2018; Kovačević 2026, the form `x₁ + 3x₂ + 9x₃ ≡ 0 (mod 13)`), its weights are Singer's perfect difference set
 (Singer 1938), as the paper states. Every definition and statement is copied from the Lean sources by
@@ -162,6 +176,9 @@ def L13 : AddSubgroup V where
 /-- The block lattice in cube coordinates. -/
 def blk : AddSubgroup V := L13.map fccMap
 
+/-- The test for `blk`. -/
+def inBlkB (y : V) : Bool := decide ((2 : ℤ) ∣ y 0 + y 1 + y 2) && decide ((13 : ℤ) ∣ y 0 + 9 * y 1 + 3 * y 2)
+
 /-- `x · y` for a point `x` of space and an integer vector `y`. -/
 noncomputable def rdz (x : Fin 3 → ℝ) (y : V) : ℝ := x 0 * y 0 + x 1 * y 1 + x 2 * y 2
 
@@ -188,6 +205,33 @@ def vorP : Set (Fin 3 → ℝ) := {x | ∀ k, 2 * rdz x (RV k) ≤ (nsq (RV k) :
 strictly inside the planes of all other nonzero lattice vectors. -/
 def facetVec : Set V :=
   {v | v ∈ blk ∧ v ≠ 0 ∧ ∃ x ∈ vor, sqr x = sqd x v ∧ ∀ w ∈ blk, w ≠ 0 → w ≠ v → sqr x < sqd x w}
+
+-- from Spheroid13c.lean
+
+/-- The twelve neighbour vectors of the face-centred cubic lattice. -/
+def nb : List V := [![1, 1, 0], ![1, -1, 0], ![-1, 1, 0], ![-1, -1, 0], ![1, 0, 1], ![1, 0, -1], ![-1, 0, 1], ![-1, 0, -1], ![0, 1, 1], ![0, 1, -1], ![0, -1, 1], ![0, -1, -1]]
+
+/-- The block: the centre and its twelve neighbours. -/
+def B0 : List V := ![0, 0, 0] :: nb
+
+def innerPairs : List (V × V) := (B0.flatMap fun p => nb.map fun d => (p, d)).filter fun e => decide (e.1 + e.2 ∈ B0)
+
+def outerPairs : List (V × V) := (B0.flatMap fun p => nb.map fun d => (p, d)).filter fun e => decide (e.1 + e.2 ∉ B0)
+
+/-- The position, in its own block, of the cell `q` outside the block. -/
+def across (q : V) : V := (B0.find? fun r => inBlkB (q - r)).getD 0
+
+/-- The translation to the block of the cell across face `e`. -/
+def trans (e : V × V) : V := e.1 + e.2 - across (e.1 + e.2)
+
+/-- The 14 corners of the rhombic dodecahedron `{x | x · d ≤ 1 for d ∈ nb}`, doubled. -/
+def rdC : List V := [![2, 0, 0], ![-2, 0, 0], ![0, 2, 0], ![0, -2, 0], ![0, 0, 2], ![0, 0, -2], ![1, 1, 1], ![1, 1, -1], ![1, -1, 1], ![1, -1, -1], ![-1, 1, 1], ![-1, 1, -1], ![-1, -1, 1], ![-1, -1, -1]]
+
+/-- An outer cell: a cell of the honeycomb that is not a block centre. -/
+def Outer (y : V) : Prop := (2 : ℤ) ∣ y 0 + y 1 + y 2 ∧ ¬ (13 : ℤ) ∣ y 0 + 9 * y 1 + 3 * y 2
+
+/-- Two outer cells sharing a face. -/
+def R (y z : V) : Prop := Outer y ∧ Outer z ∧ z - y ∈ nb
 
 -- from Spheroid13.lean
 /-- In cube coordinates: the centre and the twelve vectors `(±1, ±1, 0)` and permutations. -/
@@ -319,5 +363,47 @@ theorem facets_eq : facetVec = Set.range RV := by
 /-- **The Voronoi cell of the block lattice has exactly 14 faces.** -/
 theorem facets_card : facetVec.ncard = 14 := by
   apply Grp5.Voronoi014.facets_card <;> assumption
+
+-- from Spheroid13c.lean
+/-- **36 faces shared inside a block**: 72 ordered pairs, the centre's 12 faces among them. -/
+theorem inner_faces : innerPairs.length = 72 ∧ (innerPairs.filter fun e => decide (e.1 = 0)).length = 12 := by
+  apply Grp5.Spheroid13c.inner_faces <;> assumption
+
+-- from Spheroid13c.lean
+/-- **84 outer faces**, each against a cell of exactly one other block, never a centre, and on an outer piece. -/
+theorem outer_faces : outerPairs.length = 84 ∧ ∀ e ∈ outerPairs, e.1 ≠ 0 ∧
+    (B0.filter fun r => inBlkB (e.1 + e.2 - r)).length = 1 ∧ across (e.1 + e.2) ≠ 0 ∧ inBlkB (trans e) = true := by
+  apply Grp5.Spheroid13c.outer_faces <;> assumption
+
+-- from Spheroid13c.lean
+/-- **54 faces against blocks at `√10`, 12 at `√12`, 18 at `√14`.** -/
+theorem outer_by_length : (outerPairs.filter fun e => decide (nsq (trans e) = 10)).length = 54 ∧
+    (outerPairs.filter fun e => decide (nsq (trans e) = 12)).length = 12 ∧
+    (outerPairs.filter fun e => decide (nsq (trans e) = 14)).length = 18 := by
+  apply Grp5.Spheroid13c.outer_by_length <;> assumption
+
+-- from Spheroid13c.lean
+/-- **Each block meets 14 others**: the translations across its outer faces are exactly the 14 vectors `RV k`. -/
+theorem outer_blocks : (∀ e ∈ outerPairs, ∃ k, trans e = RV k) ∧ (∀ k, ∃ e ∈ outerPairs, trans e = RV k) := by
+  apply Grp5.Spheroid13c.outer_blocks <;> assumption
+
+-- from Spheroid13c.lean
+/-- **The centres never meet**: no block translation is a neighbour vector. -/
+theorem centres_apart : ∀ t ∈ blk, t ∉ nb := by
+  apply Grp5.Spheroid13c.centres_apart <;> assumption
+
+-- from Spheroid13c.lean
+/-- **The centre's dihedral angles are all 120°**: its corners lie in the cell, and two faces `x · d = 1`, `x · e = 1` that
+share two corners (an edge) have `d · e = 1` (normals at 60°); other pairs share at most one corner. -/
+theorem rd_faces : (∀ x ∈ rdC, ∀ d ∈ nb, dot x d ≤ 2) ∧ ∀ d ∈ nb, ∀ e ∈ nb, d ≠ e →
+    ((rdC.filter fun x => decide (dot x d = 2) && decide (dot x e = 2)).length = 2 ∧ dot d e = 1) ∨
+    ((rdC.filter fun x => decide (dot x d = 2) && decide (dot x e = 2)).length ≤ 1 ∧ dot d e ≤ 0) := by
+  apply Grp5.Spheroid13c.rd_faces <;> assumption
+
+-- from Spheroid13c.lean
+/-- **The outer pieces form one connected network**: any two outer cells (of any blocks) are joined by a chain of outer
+cells, each sharing a face with the next. -/
+theorem outer_connected : ∀ y z, Outer y → Outer z → Relation.ReflTransGen R y z := by
+  apply Grp5.Spheroid13c.outer_connected <;> assumption
 
 end Spheroid13RD

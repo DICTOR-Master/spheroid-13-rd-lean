@@ -10,12 +10,19 @@ Format: claim :: kind :: checked theorems :: why the statements establish the cl
 - §1: shortest vectors 6 of length √10, then 2 of √12 along a three-fold axis and 6 of √14 :: classification :: Spheroid13RD.shortest', Spheroid13RD.short10', Spheroid13RD.short12', Spheroid13RD.short14' :: no nonzero vector of L13 is shorter than √10; the sets of vectors of squared length 10, 12, 14 have 6, 2, 6 elements, and the two of length √12 are `±(2, 2, 2)`
 - §1: the lattice is {x : x₁ + 3x₂ + 9x₃ ≡ 0 (mod 13)}, and 0, 1, 3, 9 is Singer's perfect difference set modulo 13 :: structure :: Spheroid13RD.singer, Spheroid13RD.mem_blk_iff, Spheroid13RD.L13_good :: L13 is defined by the congruence and is one of the 8; mem_blk_iff gives it in cube coordinates; singer: every nonzero residue is a difference of two of 0, 1, 3, 9 in exactly one way
 - Abstract, §2: the block lattice's Voronoi cell has 14 faces :: structure :: Spheroid13RD.vor_eq, Spheroid13RD.facets_eq, Spheroid13RD.facets_card :: vor_eq: the Voronoi cell (the points at least as near to 0 as to every lattice point, a condition on all lattice points) equals the solid of the 14 planes 2 x · v ≤ |v|²; facets_eq: the facet vectors (lattice vectors whose bisector plane carries a point of the cell strictly inside all other bisector planes) are exactly those 14; facets_card: there are 14
-- §5: each block meets 14 others, the same neighbours as the lattice's 14-faced Voronoi cell (6 at √10, 2 at √12, 6 at √14) :: structure :: Spheroid13RD.facets_eq, Spheroid13RD.RV_short, Spheroid13RD.RV_lengths :: the Voronoi cell's neighbours are exactly the 14 vectors RV, which are the 6 + 2 + 6 shortest lattice vectors; the reshaped blocks' face contacts are not stated
+- §5: each block meets 14 others, the same neighbours as the lattice's 14-faced Voronoi cell (6 at √10, 2 at √12, 6 at √14) :: structure :: Spheroid13RD.facets_eq, Spheroid13RD.RV_short, Spheroid13RD.RV_lengths :: the Voronoi cell's neighbours are exactly the 14 vectors RV, which are the 6 + 2 + 6 shortest lattice vectors
+
+- §5: inside a block 36 faces are shared (the centre's 12 and 24 among the twelve); all 84 outer faces lie against neighbouring blocks, 54 against the six at √10, 12 against the two at √12, 18 against six at √14; each block meets 14 others :: structure :: Spheroid13RD.inner_faces, Spheroid13RD.outer_faces, Spheroid13RD.outer_by_length, Spheroid13RD.outer_blocks :: every face of every cell of the block is classified exactly: shared inside, or against exactly one cell of exactly one other block, which is never that block's centre; the translations met are exactly the 14 RV k with the stated multiplicities
+- Abstract, §§4–5: the centres never meet; all 84 outer faces belong to outer pieces, which form one connected keyed network around the islands of the centres :: structure :: Spheroid13RD.centres_apart, Spheroid13RD.outer_faces, Spheroid13RD.outer_connected :: no block translation is a neighbour vector; any two outer cells of the whole tiling are joined by a chain of outer cells sharing faces (an infinite statement, proved by translating finite chains along a basis of the block lattice)
+- §3: the centre is exactly a rhombic dodecahedron, its dihedral angles all 120° :: structure :: Spheroid13RD.rd_faces :: for every two faces of the rhombic dodecahedron: if they share two of its corners (an edge) their normals meet at 60° (dihedral 120°), otherwise they share at most one corner
 
 ## Not formalised
 
-The reshaped block of §§2–7: the corner displacements by class modulo the lattice, the outer surface, roundness,
-centre size, volumes, thicknesses, piece shapes and dihedral angles, the nets and the free-centre variant, all found by
-numerical optimisation in the paper. The Voronoi cell's surface 46.7464 and roundness 0.748. How the reshaped blocks
-meet (§5) beyond the Voronoi neighbours. The coding-theory and projective-plane background beyond the difference set,
-and the parallelohedron remark of §4.
+The reshaped block of §§2–7 (corner displacements, outer surface, roundness, centre size, volumes, thicknesses, piece
+shapes and dihedral ranges, nets, the free-centre variant, "no rounder valid block was found"): numerical optima of a
+sequential quadratic programme, given to 10⁻¹³ or as decimals, with no exact form to state; the Voronoi cell's surface
+46.7464 and roundness 0.748: Mathlib has no surface area of a polyhedron (no polygon area for the 2-dimensional Hausdorff
+measure), so neither can be stated faithfully; "the roundest convex tile with these translations": no proof is known (the
+paper states it as a comparison); the centre as one of Fedorov's parallelohedra filling space alone (§4): a classical
+fact the paper cites, and Mathlib has no tiling by Voronoi cells to state it; the coding-theory background (Kovačević and
+Tan, Golomb and Welch, Etzion, Gravier, Mollard and Payan): cited results, not claims of the paper.

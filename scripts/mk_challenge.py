@@ -47,13 +47,16 @@ def statement(fname, name):
 
 HNF, LAT, S13, S13B, VOR = ("Grp5/HNF.lean", "Grp5/Lattice.lean", "Grp5/Spheroid13.lean", "Grp5/Spheroid13b.lean",
                             "Grp5/Voronoi014.lean")
-LIB = {S13: "Grp5", S13B: "Grp5.Spheroid13b", VOR: "Grp5.Voronoi014"}
+SPC = "Grp5/Spheroid13c.lean"
+LIB = {S13: "Grp5", S13B: "Grp5.Spheroid13b", VOR: "Grp5.Voronoi014", SPC: "Grp5.Spheroid13c"}
 
 THMS = [(n, S13) for n in ["S13_cube", "index13_count", "good13_count", "block13_tiles", "good13_count_cube", "singer",
                            "paper_basis_cube", "paper_gram", "paper_covolume"]]
 THMS += [(n, S13B) for n in ["L13_good", "good_iff", "rot_transitive", "stab", "basis_span", "shortest'", "short10'",
                              "short12'", "short14'"]]
 THMS += [(n, VOR) for n in ["mem_blk_iff", "RV_short", "RV_lengths", "vor_eq", "facets_eq", "facets_card"]]
+THMS += [(n, SPC) for n in ["inner_faces", "outer_faces", "outer_by_length", "outer_blocks", "centres_apart", "rd_faces",
+                            "outer_connected"]]
 
 HEADER = '''/-!
 # DICTO Spheroid-13 RD: the block of thirteen fills space by translation, and its lattice's Voronoi cell has 14 faces
@@ -87,13 +90,26 @@ of the cell on the plane of `v` that lies strictly inside the planes of all othe
    `RV_lengths`: `RV` are those 6 + 2 + 6 shortest vectors in cube coordinates; `vor_eq`: **the Voronoi cell is the
    solid of their 14 planes**; `facets_eq`, `facets_card`: **its facet vectors are exactly these 14, so the block
    lattice's Voronoi cell has exactly 14 faces**.
+8. How the blocks meet (cells share a face when they differ by one of the twelve `nb`; the block is `B0 = 0 :: nb`; the
+   faces are those of the rhombic dodecahedra, which every reshaped piece keeps): `inner_faces`: 36 faces are shared
+   inside a block (72 ordered pairs `innerPairs`), the centre's 12 among them, so 24 among the twelve; `outer_faces`: the
+   other 84 (`outerPairs`) each lie against a cell of exactly one other block (`across`), never its centre, and belong to
+   outer pieces; `outer_by_length`: 54 of them against blocks at `√10` (`trans`), 12 at `√12`, 18 at `√14`;
+   `outer_blocks`: the blocks met are exactly the 14 translates `RV k`, the Voronoi cell's neighbours; `centres_apart`:
+   no two block centres share a face.
+9. `rd_faces`: in the rhombic dodecahedron `{x | x · d ≤ 1, d ∈ nb}` (corners `rdC`, doubled) two faces sharing two
+   corners (an edge) have normals at 60° (`d · e = 1`), so every dihedral angle of the centre is 120°.
+10. `outer_connected`: the outer cells of all blocks (`Outer`: cells that are not block centres) form one connected
+   network, each sharing a face with the next (`R`).
 
-Not stated here: the reshaped block (corner displacements, outer surface, roundness, thicknesses, piece shapes, nets),
-which the paper finds by numerical optimisation; the Voronoi cell's surface and roundness; the coding-theory and
-projective-plane background beyond the difference set.
+Not stated here: the reshaped block (corner displacements, outer surface, roundness, thicknesses, piece shapes and their
+dihedral ranges, nets, the free-centre variant), which the paper finds by numerical optimisation; the Voronoi cell's
+surface and roundness (Mathlib has no surface area of polyhedra); the claim that the Voronoi cell is the roundest tile
+with these translations (no proof is known); the coding-theory and projective-plane background beyond the difference
+set.
 
 **Sources.** DICTO, *DICTO Spheroid-13 RD* (paper #25), Zenodo, version 3, doi:10.5281/zenodo.23483477 (concept
-doi:10.5281/zenodo.23332821): Abstract, Sections 1 and 2. The question, the block's rounded quality and the name DICTO
+doi:10.5281/zenodo.23332821): Abstract, Sections 1 to 5. The question, the block's rounded quality and the name DICTO
 Spheroid-13 RD are DICTO's; the block tiling is known as the radius-one perfect code of the lattice A₃ (Kovačević and
 Tan 2018; Kovačević 2026, the form `x₁ + 3x₂ + 9x₃ ≡ 0 (mod 13)`), its weights are Singer's perfect difference set
 (Singer 1938), as the paper states. Every definition and statement is copied from the Lean sources by
@@ -105,7 +121,7 @@ with Claude (Anthropic).
 def build(solution):
     out = ["module", "", "public import Mathlib"]
     if solution:
-        out += ["public import Grp5.Voronoi014"]
+        out += ["public import Grp5.Voronoi014", "public import Grp5.Spheroid13c"]
     out += ["", "@[expose] public section", "", HEADER, "", "namespace Spheroid13RD", ""]
     out += ["-- from HNF.lean", ""]
     for nm in ["V", "vec3_ext", "DistinctMod"]:
@@ -120,8 +136,11 @@ def build(solution):
     out += ["-- from Spheroid13b.lean", ""]
     out += block(S13B, "L13") + [""]
     out += ["-- from Voronoi014.lean", ""]
-    for nm in ["blk", "rdz", "sqr", "sqd", "nsq", "vor", "RV", "vorP", "facetVec"]:
+    for nm in ["blk", "inBlkB", "rdz", "sqr", "sqd", "nsq", "vor", "RV", "vorP", "facetVec"]:
         out += block(VOR, nm) + [""]
+    out += ["-- from Spheroid13c.lean", ""]
+    for nm in ["nb", "B0", "innerPairs", "outerPairs", "across", "trans", "rdC", "Outer", "R"]:
+        out += block(SPC, nm) + [""]
     for nm, fname in THMS:
         out.append(f"-- from {fname.split('/')[-1]}")
         out.append(statement(fname, nm) + " := by")

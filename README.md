@@ -42,6 +42,13 @@ facet vectors of the cell. The compared theorems (namespace `Spheroid13RD`):
 | `vor_eq` | the Voronoi cell is the solid of the 14 planes of `RV` |
 | `facets_eq` | the facet vectors of the cell are exactly the 14 `RV k` |
 | `facets_card` | the Voronoi cell has exactly 14 faces |
+| `inner_faces` | inside a block 36 faces are shared (72 ordered pairs `innerPairs`), the centre's 12 among them, so 24 among the twelve |
+| `outer_faces` | the other 84 faces (`outerPairs`) each lie against a cell of exactly one other block (`across`), never its centre, and belong to outer pieces |
+| `outer_by_length` | 54 of them lie against blocks at `√10` (`trans`), 12 at `√12`, 18 at `√14` |
+| `outer_blocks` | the blocks met are exactly the 14 translates `RV k`, the Voronoi cell's neighbours |
+| `centres_apart` | no block translation is a neighbour vector: the centres never meet |
+| `rd_faces` | in the rhombic dodecahedron (corners `rdC`, doubled) faces sharing an edge have normals at 60°: every dihedral angle of the centre is 120° |
+| `outer_connected` | the outer cells of all blocks (`Outer`) form one connected network under shared faces (`R`) |
 
 ## Correspondence with the paper
 
@@ -54,12 +61,18 @@ facet vectors of the cell. The compared theorems (namespace `Spheroid13RD`):
 | §1: point group of order 6, three turns about the axis and the inversion | `stab` |
 | §1: the lattice `x₁ + 3x₂ + 9x₃ ≡ 0 (mod 13)` (Kovačević); `0, 1, 3, 9` is Singer's perfect difference set | `L13` (definition), `mem_blk_iff`, `singer` |
 | Abstract, §2: the block lattice's Voronoi cell has 14 faces | `vor_eq`, `facets_eq`, `facets_card` |
-| §5: the same 14 neighbours as the Voronoi cell (6 at √10, 2 at √12, 6 at √14) | `facets_eq`, `RV_short`, `RV_lengths` (the Voronoi side only) |
+| §5: 36 faces shared inside a block (12 + 24); all 84 outer faces against neighbouring blocks, 54 / 12 / 18 at √10 / √12 / √14; each block meets 14 others, the Voronoi cell's neighbours | `inner_faces`, `outer_faces`, `outer_by_length`, `outer_blocks`, `facets_eq`, `RV_short`, `RV_lengths` |
+| Abstract, §§4–5: the centres never meet; the outer pieces form one connected keyed network | `centres_apart`, `outer_connected` |
+| §3: the centre is exactly a rhombic dodecahedron, its dihedral angles all 120° | `rd_faces` |
 
-Not formalised: the reshaped block of §§2–7 (corner displacements, outer surface, roundness, centre size, volumes,
-thicknesses, pieces and dihedral angles, nets, the free-centre variant), which the paper finds by numerical
-optimisation; the Voronoi cell's surface 46.7464 and roundness 0.748; how the reshaped blocks meet (§5) beyond the
-Voronoi neighbours; the coding-theory background. These limits are stated in `formalization.yaml` (`status`,
+Not formalised, with the reason: the reshaped block of §§2–7 (corner displacements, outer surface, roundness, centre size, volumes, thicknesses, piece
+shapes and dihedral ranges, nets, the free-centre variant, "no rounder valid block was found"): numerical optima of a
+sequential quadratic programme, given to 10⁻¹³ or as decimals, with no exact form to state; the Voronoi cell's surface
+46.7464 and roundness 0.748: Mathlib has no surface area of a polyhedron (no polygon area for the 2-dimensional Hausdorff
+measure), so neither can be stated faithfully; "the roundest convex tile with these translations": no proof is known (the
+paper states it as a comparison); the centre as one of Fedorov's parallelohedra filling space alone (§4): a classical
+fact the paper cites, and Mathlib has no tiling by Voronoi cells to state it; the coding-theory background (Kovačević and
+Tan, Golomb and Welch, Etzion, Gravier, Mollard and Payan): cited results, not claims of the paper. These limits are stated in `formalization.yaml` (`status`,
 `fidelity`) and in `CLAIMS.md`.
 
 ## Proof account
@@ -84,14 +97,15 @@ conversely a facet vector outside the 14 is impossible, because its certificate 
 ## Checks
 
 * Full build (`lake build`) on a Linux machine; only the standard axioms `propext`, `Classical.choice`, `Quot.sound`
-  (or a subset) for all 24 compared theorems (`#print axioms`).
+  (or a subset) for all 31 compared theorems (`#print axioms`).
 * No `sorry`, `admit`, `native_decide` or `axiom` outside `Challenge.lean`.
-* Controls: 24 altered statements, each rejected: 184 sublattices; 9 good ones (also by the finite search); another
+* Controls: 31 altered statements, each rejected: 184 sublattices; 9 good ones (also by the finite search); another
   sublattice taken as good; a point group of order 7; every turn keeping `L13`; the good ones as images under the point
   group only; `{0, 1, 3, 8}` as a difference set; a Gram entry 4; covolume 27; shortest length 11; 7, 3 and 5 vectors of
   squared length 10, 12 and 14; the congruence with weight 8; the coordinate bound `24/13`; `(1, 1, 1)` as a lattice
   vector; each midpoint strictly inside its own plane; the cell cut by 13 of the planes; 13 and 15 faces; a facet vector
-  `(4, 0, 2)`; a length 16 among the 14; the block with `(2, 0, 0)` in place of `(1, 1, 0)`.
+  `(4, 0, 2)`; a length 16 among the 14; the block with `(2, 0, 0)` in place of `(1, 1, 0)`; 37 inner faces, 85 outer faces, 55 against the nearest blocks, a block met at `(2, 0, 0)`, two
+  centres meeting, right dihedral angles at the centre, a centre joined to the outer network.
 * `scripts/verify-comparator.sh`: the local comparator accepts `Solution.lean` against `Challenge.lean` with Lean's
   kernel, NanoDa and con-ron (`CON_RON_JOBS` limits con-ron's jobs on small machines).
 * `Challenge.lean` and `Solution.lean` are generated by `scripts/mk_challenge.py`; `scripts/check-lean-sources.py`

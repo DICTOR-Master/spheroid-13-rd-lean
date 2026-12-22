@@ -9,7 +9,7 @@ project:
     dodecahedron with its twelve face neighbours, thirteen cells of the
     face-centred cubic honeycomb, and shows that this block fills space by
     translation alone, then reshapes it. This entry proves in Lean the
-    exact lattice results of Sections 1 and 2: of the 183 sublattices of
+    exact lattice results of Sections 1 to 5: of the 183 sublattices of
     index 13 of the FCC lattice exactly 8 have the thirteen block points as
     distinct residues, and for each of them the block tiles by
     translations; the 8 are exactly the images of the paper's lattice
@@ -20,7 +20,11 @@ project:
     covolume 26; its shortest vectors are 6 of squared length 10, 2 of 12
     and 6 of 14; and the Voronoi cell of the block lattice is the solid of
     the 14 planes of these vectors, whose facet vectors are exactly these
-    14, so the cell has exactly 14 faces. Finite parts are decided by the
+    14, so the cell has exactly 14 faces; each block has 36 inner and 84
+    outer faces, meeting exactly those 14 blocks (54, 12 and 18 faces at
+    sqrt 10, 12, 14); the centres never meet; the outer cells of all blocks
+    form one connected network; and the centre's dihedral angles are 120
+    degrees. Finite parts are decided by the
     kernel on integer data (Hermite normal forms, residues, exact Farkas
     certificates); the Voronoi cell is a set of points of real space.
   authors:
@@ -45,7 +49,7 @@ sources:
         github: "DICTOR-Master"
     id: "doi:10.5281/zenodo.23483477"
     type: "paper"
-    location: "Zenodo, paper #25, version 3 (20 October 2026; concept DOI 10.5281/zenodo.23332821); Abstract, Section 1, Section 2, Section 5"
+    location: "Zenodo, paper #25, version 3 (20 October 2026; concept DOI 10.5281/zenodo.23332821); Abstract, Sections 1 to 5"
     relationship: "formalizes"
     note: >-
       Section 1: index13_count, good13_count, block13_tiles,
@@ -57,12 +61,16 @@ sources:
       6 shortest vectors); mem_blk_iff (Kovacevic's form) and singer (the
       weights 0, 1, 3, 9). Section 2 and Section 5: vor_eq, facets_eq,
       facets_card (the block lattice's Voronoi cell has 14 faces, its
-      neighbours the 6 + 2 + 6 shortest vectors). The question, the block's
+      neighbours the 6 + 2 + 6 shortest vectors). Sections 3 to 5:
+      inner_faces, outer_faces, outer_by_length, outer_blocks (how the
+      blocks meet), centres_apart, outer_connected (centres apart, the
+      outer network connected), rd_faces (the centre's 120 degree dihedral
+      angles). The question, the block's
       rounded keyed quality, the true rhombic dodecahedron at the centre and
       the name DICTO Spheroid-13 RD are DICTO's. Not formalised: the
-      reshaped block (found by numerical optimisation), its surfaces,
+      reshaped block (numerical optima, no exact form), its surfaces,
       roundness, pieces, thicknesses and nets; the Voronoi cell's surface
-      and roundness.
+      and roundness (Mathlib has no polyhedral surface area).
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "Codes in the space of multisets: coding for permutation channels with impairments"
@@ -98,7 +106,7 @@ related_formalizations: []
 
 status:
   scope: >-
-    Formalised (Challenge, 24 theorems): S13_cube (the block);
+    Formalised (Challenge, 31 theorems): S13_cube (the block);
     index13_count, good13_count, block13_tiles, good13_count_cube (183
     sublattices, 8 good, the lattice tiling); good_iff, rot_transitive,
     L13_good (one arrangement under the 24 turns, L13 among the 8); singer
@@ -106,13 +114,20 @@ status:
     basis_span, paper_gram, paper_covolume (basis, Gram matrix, covolume);
     shortest', short10', short12', short14' (shortest vectors); mem_blk_iff,
     RV_short, RV_lengths, vor_eq, facets_eq, facets_card (the block
-    lattice's Voronoi cell: the solid of 14 planes, exactly 14 faces). Not
-    formalised: the reshaped block of Sections 2 to 7 (corner displacements,
-    outer surface, roundness, thicknesses, pieces, dihedral angles, nets,
-    the free-centre variant), found by numerical optimisation in the paper;
-    the Voronoi cell's surface 46.7464 and roundness 0.748; how the reshaped
-    blocks meet (Section 5) beyond the 14 Voronoi neighbours; the
-    coding-theory background.
+    lattice's Voronoi cell: the solid of 14 planes, exactly 14 faces);
+    inner_faces, outer_faces, outer_by_length, outer_blocks, centres_apart,
+    outer_connected (how the blocks meet: 36 inner and 84 outer faces,
+    54 / 12 / 18 against the 14 neighbouring blocks, centres never meeting,
+    the outer cells one connected network); rd_faces (the centre's
+    dihedral angles 120 degrees). Not formalised: the reshaped block of
+    Sections 2 to 7 (corner displacements, outer surface, roundness,
+    thicknesses, pieces, dihedral ranges, nets, the free-centre variant):
+    numerical optima with no exact form; the Voronoi cell's surface
+    46.7464 and roundness 0.748: Mathlib has no surface area of a
+    polyhedron; "the roundest tile with these translations": no proof is
+    known; the centre as a parallelohedron filling space alone: a cited
+    classical fact, and Mathlib has no Voronoi tilings; the coding-theory
+    background: cited results.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -142,7 +157,7 @@ automation:
     DICTO posed the formalization and directed the work; every definition,
     statement and proof was written by the agent. The build was checked by a
     full recompilation and #print axioms (only propext, Classical.choice and
-    Quot.sound, or a subset, for all 24 theorems), and 24 altered statements
+    Quot.sound, or a subset, for all 31 theorems), and 31 altered statements
     were each rejected: 184 sublattices, 9 good ones (also by the finite
     search), another sublattice taken as good, a point group of order 7,
     every turn keeping L13, the good ones as images under the point group
@@ -152,7 +167,9 @@ automation:
     25/13, (1, 1, 1) as a lattice vector, each midpoint strictly inside its
     own plane, the cell cut by 13 of the planes, 13 and 15 faces, a facet
     vector (4, 0, 2), a length 16 among the 14, and the block with (2, 0, 0)
-    in place of (1, 1, 0). No independent human line-by-line audit of the
+    in place of (1, 1, 0); 37 inner faces, 85 outer faces, 55 against the
+    nearest blocks, a block met at (2, 0, 0), two centres meeting, right
+    dihedral angles at the centre, a centre joined to the outer network. No independent human line-by-line audit of the
     Lean code has been made.
 
 fidelity:
@@ -235,15 +252,31 @@ alignment:
       lean: "Spheroid13RD.facets_eq"
       module: "Challenge"
       status: "proved"
-      note: "With RV_short and RV_lengths. The reshaped blocks' contacts are not formalised."
+      note: "With RV_short, RV_lengths and outer_blocks (the block's 84 outer faces meet exactly these 14 blocks)."
+    - source: "#25, Section 5 (36 inner faces; 84 outer faces, 54 / 12 / 18 against blocks at sqrt 10 / 12 / 14)"
+      lean: "Spheroid13RD.outer_by_length"
+      module: "Challenge"
+      status: "proved"
+      note: "With inner_faces and outer_faces."
+    - source: "#25, Abstract and Sections 4-5 (the centres never meet; the outer pieces form one connected network)"
+      lean: "Spheroid13RD.outer_connected"
+      module: "Challenge"
+      status: "proved"
+      note: "With centres_apart."
+    - source: "#25, Section 3 (the centre's dihedral angles all 120 degrees)"
+      lean: "Spheroid13RD.rd_faces"
+      module: "Challenge"
+      status: "proved"
     - source: "#25, Sections 2-7 (the reshaped block: surfaces, roundness, pieces, nets; numerical)"
       lean: "none"
       module: "none"
       status: "not formalized"
-    - source: "#25, Section 2 (the Voronoi cell's surface 46.7464 and roundness 0.748)"
+      note: "Numerical optima of a quadratic programme, with no exact form."
+    - source: "#25, Section 2 (the Voronoi cell's surface 46.7464 and roundness 0.748; the roundest tile)"
       lean: "none"
       module: "none"
       status: "not formalized"
+      note: "Mathlib has no surface area of a polyhedron; the optimality is not proved anywhere."
 
 acknowledgements: >-
   Mathlib and the Lean FRO toolchain; the Palomar template. M. Kovačević,
