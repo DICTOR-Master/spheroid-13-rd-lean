@@ -63,7 +63,7 @@ facet vectors of the cell. The compared theorems (namespace `Spheroid13RD`):
 | Abstract, §2: the block lattice's Voronoi cell has 14 faces | `vor_eq`, `facets_eq`, `facets_card` |
 | §5: 36 faces shared inside a block (12 + 24); all 84 outer faces against neighbouring blocks, 54 / 12 / 18 at √10 / √12 / √14; each block meets 14 others, the Voronoi cell's neighbours | `inner_faces`, `outer_faces`, `outer_by_length`, `outer_blocks`, `facets_eq`, `RV_short`, `RV_lengths` |
 | Abstract, §§4–5: the centres never meet; the outer pieces form one connected keyed network | `centres_apart`, `outer_connected` |
-| §3: the centre is exactly a rhombic dodecahedron, its dihedral angles all 120° | `rd_faces` |
+| §3: the rhombic dodecahedron's dihedral angles are all 120° (stated on its 14 listed corners rdC; that these are all its corners is the classical fact, not proved here; that the reshaped centre is a scaled rhombic dodecahedron is part of the numerical construction, not formalised) | `rd_faces` |
 
 Not formalised, with the reason: the reshaped block of §§2–7 (corner displacements, outer surface, roundness, centre size, volumes, thicknesses, piece
 shapes and dihedral ranges, nets, the free-centre variant, "no rounder valid block was found"): numerical optima of a

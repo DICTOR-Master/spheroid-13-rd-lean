@@ -150,8 +150,8 @@ automation:
         spend_usd: "subscription-based"
         hardware: "local Linux machine"
       prompting_notes: >-
-        DICTO wrote paper #25 with Claude and asked for its exact results in
-        Lean, then for a Palomar entry.
+        DICTO wrote paper #25 with Claude and proposed its exact results in
+        Lean, then a Palomar entry.
   spend_usd: "subscription-based"
   notes: >-
     DICTO posed the formalization and directed the work; every definition,
@@ -190,7 +190,9 @@ fidelity:
     lattice vectors whose bisector planes carry a two-dimensional face.
     (5) The paper's Section 5 says each reshaped block meets the same 14
     neighbours as the Voronoi cell; only the Voronoi side of that sentence
-    is formalised.
+    is formalised. (6) rd_faces is stated on the listed corners rdC of the
+    rhombic dodecahedron {x | x · d ≤ 1}; that the list is complete is not
+    proved.
 
 review:
   status: "self-assessed"
